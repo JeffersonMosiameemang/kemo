@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kemo Seleka | Sweet Survey</title>
+    <link rel="icon" href="assets/memory-placeholder-4.png" type="image/png" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="sparkle-layer" aria-hidden="true"></div>
+
+    <div class="app-shell">
+      <aside class="portrait-panel" aria-label="Kemo Seleka memory art">
+        <img src="assets/cover.png" alt="Romantic collage for Kemo Seleka" />
+        <div class="portrait-copy">
+          <p>For Kemo Seleka</p>
+          <h1>Kemo's Sweet Survey</h1>
+          <span>A tiny love test with serious charm.</span>
+        </div>
+      </aside>
+
+      <main class="quiz-frame" aria-live="polite">
+        <div class="topbar">
+          <div>
+            <p class="eyebrow">Private quiz</p>
+            <strong>Kemo Seleka</strong>
+          </div>
+          <div class="progress-dots" id="progressDots" aria-label="Quiz progress"></div>
+        </div>
+
+        <section class="screen active" data-screen="intro">
+          <p class="screen-kicker">Opening vibe</p>
+          <h2>Sure ngwanaka dintshang</h2>
+          <p class="screen-copy">Kemo, this one is soft, cute, and a little bit dangerous for the heart.</p>
+          <div class="button-row">
+            <button class="choice-button primary" data-go="q1">aoo ke monate hela</button>
+            <button class="choice-button soft" id="stressButton">Eish stress laitq</button>
+          </div>
+        </section>
+
+        <section class="screen" data-screen="q1">
+          <p class="screen-kicker">Question 1</p>
+          <h2>Are you willing to answer this lovely survey 🐠ka nnete?</h2>
+          <div class="button-row">
+            <button class="choice-button primary" data-answer="q1" data-value="yes" data-go="q2">Yes</button>
+            <button class="choice-button soft danger-soft" data-answer="q1" data-value="no" data-go="noTruth">No</button>
+          </div>
+        </section>
+
+        <section class="screen response-screen" data-screen="noTruth">
+          <p class="screen-kicker">Aowa bathong</p>
+          <h2>eish eta pala gone ha gao sena nnete rasta😭</h2>
+          <p class="screen-copy">But Kemo still gets one more chance because the survey committee is romantic today.</p>
+          <div class="button-row">
+            <button class="choice-button primary" data-go="q1">Try again</button>
+          </div>
+        </section>
+
+        <section class="screen" data-screen="q2">
+          <p class="screen-kicker">Question 2</p>
+          <h2>On a scale of 1-10 I like u 10, wat about u?</h2>
+          <div class="scale-panel">
+            <div class="scale-readout">
+              <span id="scaleValue">10</span>
+              <small id="scaleLabel">perfect score</small>
+            </div>
+            <input id="likeScale" type="range" min="1" max="10" value="10" step="1" aria-label="How much Kemo likes you" />
+            <div class="scale-labels">
+              <span>1</span>
+              <span id="scaleMaxLabel">10</span>
+            </div>
+          </div>
+          <p class="hint-text" id="scaleHint">Careful, the scale has feelings.</p>
+          <div class="button-row">
+            <button class="choice-button primary" data-go="q3">Continue</button>
+          </div>
+        </section>
+
+        <section class="screen" data-screen="q3">
+          <p class="screen-kicker">Question 3</p>
+          <h2>Are you up for chills and bonding some time in the future?</h2>
+          <div class="button-row">
+            <button class="choice-button primary auto-next" data-answer="q3" data-value="yes" data-go="q4">Yes</button>
+            <button class="choice-button soft auto-next" data-answer="q3" data-value="no" data-go="q4">No</button>
+          </div>
+        </section>
+
+        <section class="screen" data-screen="q4">
+          <p class="screen-kicker">Question 4</p>
+          <h2>Are we cool with each other no emotions?</h2>
+          <div class="button-row">
+            <button class="choice-button primary auto-next" data-answer="q4" data-value="yes" data-go="q5">Yes</button>
+            <button class="choice-button soft auto-next" data-answer="q4" data-value="no" data-go="q5">No</button>
+          </div>
+        </section>
+
+        <section class="screen" data-screen="q5">
+          <p class="screen-kicker">Question 5</p>
+          <h2>Why?</h2>
+          <form id="whyForm" class="why-form">
+            <label for="whyText">Kemo's answer</label>
+            <textarea id="whyText" name="whyText" rows="6" maxlength="260" placeholder="Type the reason here..."></textarea>
+            <div class="form-footer">
+              <span id="charCount">0 / 260</span>
+              <button class="choice-button primary" type="submit">Submit</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="screen museum-screen" data-screen="museum">
+          <div class="museum-heading">
+            <p class="screen-kicker">Final page</p>
+            <h2>Kemo Seleka Memory Museum</h2>
+            <p class="screen-copy">A little gallery for photos, videos, soft moments, and future stories.</p>
+          </div>
+
+          <div class="ticket" id="answerTicket"></div>
+
+          <div class="museum-actions">
+            <label class="choice-button soft upload-button" for="memoryUpload">Add memories</label>
+            <input id="memoryUpload" type="file" accept="image/*,video/*" multiple />
+            <button class="choice-button whatsapp" id="whatsappButton">Send to WhatsApp</button>
+            <button class="choice-button soft" id="replayButton">Replay</button>
+          </div>
+
+          <div class="gallery-grid" id="galleryGrid"></div>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <dialog class="lightbox" id="lightbox">
+      <button class="lightbox-close" id="lightboxClose" aria-label="Close memory">Close</button>
+      <div id="lightboxBody"></div>
+      <p id="lightboxCaption"></p>
+    </dialog>
+
+    <script src="app.js"></script>
+  </body>
+</html>
